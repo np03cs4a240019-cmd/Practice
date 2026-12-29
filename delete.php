@@ -2,7 +2,7 @@
 require 'connect.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $stmt = $pdo->prepare('DELETE FROM shop_products WHERE productID = ?');
+    $stmt = $pdo->prepare('DELETE FROM Pages WHERE bookID = ?');
     $stmt->execute([$_POST['id']]);
 }
 

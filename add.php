@@ -2,14 +2,14 @@
 require 'connect.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $stmt = $pdo->prepare('INSERT INTO shop_products (productName, price) VALUES (?, ?)');
-    $stmt->execute([$_POST['productName'], $_POST['price']]);
+    $stmt = $pdo->prepare('INSERT INTO Pages (title, pages) VALUES (?, ?)');
+    $stmt->execute([$_POST['title'], $_POST['pages']]);
     header('Location: index.php');
     exit;
 }
 ?>
 <form method="post">
-    <input type="text" name="productName" placeholder="productName" required>
-    <input type="number" name="price" placeholder="price" required>
+    <input type="text" name="title" placeholder="title" required>
+    <input type="number" name="pages" placeholder="pages" required>
     <button type="submit">Add</button>
 </form>
